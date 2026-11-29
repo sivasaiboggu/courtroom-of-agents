@@ -150,9 +150,9 @@ test('gemini client: builds the right request and reads the reply', async () => 
     seen = { url, opts };
     return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'hello from the model' }] } }] }) };
   };
-  const text = await C.callGemini('gemini-3.5-flash', 'AIza-test', 'Say hi', stubFetch);
+  const text = await C.callGemini('gemini-3.8-flash', 'AIza-test', 'Say hi', stubFetch);
   assert.equal(text, 'hello from the model');
-  assert.match(seen.url, /generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-3\.5-flash:generateContent/);
+  assert.match(seen.url, /generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-3\.8-flash:generateContent/);
   assert.equal(seen.opts.headers['x-goog-api-key'], 'AIza-test');
   const body = JSON.parse(seen.opts.body);
   assert.equal(body.contents[0].parts[0].text, 'Say hi');
@@ -160,7 +160,7 @@ test('gemini client: builds the right request and reads the reply', async () => 
 
 test('gemini client: surfaces API errors instead of inventing a reply', async () => {
   const stubFetch = async () => ({ ok: false, status: 400, text: async () => '{"error":{"message":"API key not valid"}}' });
-  await assert.rejects(() => C.callGemini('gemini-3.5-flash', 'bad-key', 'hi', stubFetch), /Gemini API error 400/);
+  await assert.rejects(() => C.callGemini('gemini-3.8-flash', 'bad-key', 'hi', stubFetch), /Gemini API error 400/);
 });
 
 test('liveTurn retries once on a banned phrase, then gives up honestly', async () => {
@@ -170,7 +170,7 @@ test('liveTurn retries once on a banned phrase, then gives up honestly', async (
     const text = calls === 1 ? 'I agree with the defence, good point.' : 'The steelman is the funnel, but the cost per conversion is $670 and that has not been answered by any number the defence gave.';
     return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text }] } }] }) };
   };
-  const r = await C.liveTurn('gemini-3.5-flash', 'k', 'prosecutor', { question: 'Q?', context: '', stakes: 'low' }, [], [], stubFetch);
+  const r = await C.liveTurn('gemini-3.8-flash', 'k', 'prosecutor', { question: 'Q?', context: '', stakes: 'low' }, [], [], stubFetch);
   assert.equal(r.ok, true);
   assert.equal(calls, 2);
   assert.match(r.text, /steelman/);
@@ -180,7 +180,7 @@ test('liveTurn retries once on a banned phrase, then gives up honestly', async (
     calls2++;
     return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: 'I agree, you are right.' }] } }] }) };
   };
-  const r2 = await C.liveTurn('gemini-3.5-flash', 'k', 'prosecutor', { question: 'Q?', context: '', stakes: 'low' }, [], [], stubBad);
+  const r2 = await C.liveTurn('gemini-3.8-flash', 'k', 'prosecutor', { question: 'Q?', context: '', stakes: 'low' }, [], [], stubBad);
   assert.equal(r2.ok, false);
   assert.equal(calls2, 2, 'exactly one retry, then it stops instead of faking a turn');
 });

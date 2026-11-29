@@ -24,11 +24,11 @@ can hand to anyone who asks why.
   server to keep alive. Opens from `index.html` directly, deploys to any
   static host (GitHub Pages).
 - Live debate: Google Gemini API, REST `v1beta/models/{model}:generateContent`,
-  model `gemini-3.5-flash` by default (free tier). Verified by web search
-  23 Nov 2026: `gemini-2.5-flash` returns 404 "no longer available to new
-  users" for new keys; `gemini-3.5-flash` and `gemini-3.5-flash-lite`
-  answer on new free keys. Model picker also offers `gemini-3.8-flash`
-  and `gemini-3.5-flash-lite`. Key is pasted by the user in Settings and
+  model `gemini-3.8-flash` by default (free tier, current stable Flash model).
+  Verified 29 Nov 2026 against Google's Gemini API release notes: the older
+  `gemini-2.5-flash` and `gemini-3.5-flash` are deprecated and no longer
+  offered. Model picker also offers `gemini-3.6-flash` (previous generation,
+  still stable) and `gemini-3.5-flash-lite`. Key is pasted by the user in Settings and
   stored in `localStorage` only — it never leaves the user's browser
   except in calls to Google's API.
 - Persistence: `localStorage` (saved trials, settings). No account, no

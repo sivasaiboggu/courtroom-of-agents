@@ -68,7 +68,7 @@
   function renderKeyStatus() {
     var live = !!settings.key;
     $('key-status').classList.toggle('live', live);
-    $('key-label').textContent = live ? 'Live ready · ' + (settings.model || 'gemini-3.5-flash') : 'Replay only — no key';
+    $('key-label').textContent = live ? 'Live ready · ' + (settings.model || 'gemini-3.8-flash') : 'Replay only — no key';
     $('new-form-note').textContent = live
       ? 'Key saved. Opening a trial will run a live debate with Gemini.'
       : 'No key saved. You can still open a trial — you will get a preparation brief, not a debate. Add a key in Settings for a live trial.';
@@ -351,7 +351,7 @@
     if (playing) return;
     playing = true;
     $('play-btn').disabled = true;
-    var model = settings.model || 'gemini-3.5-flash';
+    var model = settings.model || 'gemini-3.8-flash';
     var order = C.buildTurnOrder(3);
     // Each completed slot recorded exactly one turn, so resuming after a
     // failure restarts at the first unrecorded slot instead of repeating turns.
@@ -457,7 +457,7 @@
       return;
     }
     result.textContent = 'Asking the judge…';
-    var model = settings.model || 'gemini-3.5-flash';
+    var model = settings.model || 'gemini-3.8-flash';
     C.callGemini(model, settings.key, C.buildChallengePrompt(current.case, current.verdict, text))
       .then(function (reply) {
         var parsed = C.extractJson(reply);
